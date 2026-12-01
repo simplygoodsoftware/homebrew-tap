@@ -1,0 +1,56 @@
+name: Homebrew tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_FROM_API: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
+        with:
+          stable: true
+      - name: Install and test the CLI
+        run: |
+          brew install simplygoodsoftware/tap/pyrus
+          pyrus --version
+          brew test simplygoodsoftware/tap/pyrus
+      - name: Verify notarization and execution with quarantine
+        if: runner.os == 'macOS'
+        run: |
+          cp "$(brew --prefix pyrus)/bin/pyrus" "$RUNNER_TEMP/pyrus"
+          chmod u+w "$RUNNER_TEMP/pyrus"
+          codesign --verify --strict --verbose=2 "$RUNNER_TEMP/pyrus"
+          codesign --display --verbose=4 "$RUNNER_TEMP/pyrus"
+          xattr -w com.apple.quarantine "0083;$(printf '%x' "$(date +%s)");Safari;" "$RUNNER_TEMP/pyrus"
+          # Apple recommends checking the notarized requirement for standalone CLI binaries.
+          # https://developer.apple.com/videos/play/wwdc2019/703/?time=1865
+          codesign --verify --strict --verbose=4 -R="notarized" --check-notarization "$RUNNER_TEMP/pyrus"
+          "$RUNNER_TEMP/pyrus" --version
+      - name: Reinstall and uninstall
+        run: |
+          brew reinstall simplygoodsoftware/tap/pyrus
+          brew test simplygoodsoftware/tap/pyrus
+          brew uninstall pyrus
+          test ! -e "$(brew --prefix)/bin/pyrus"
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Test upgrading from the previous release
+        run: node "$(brew --repository simplygoodsoftware/tap)/scripts/test-upgrade.mjs"
