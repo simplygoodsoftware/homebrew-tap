@@ -1,28 +1,28 @@
 class Pyrus < Formula
   desc "CLI for Pyrus Bundle API"
   homepage "https://pyrus.com/"
-  version "0.17.0"
+  version "0.19.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://pyrus.com/Binaries/pyrus-cli/0.17.0/pyrus-macos-arm64", using: :nounzip
-      sha256 "1446cdc1131db56fbd22c44872df44109e9b677816424a95e636343b78fbbf57"
+      url "https://pyrus.com/Binaries/pyrus-cli/0.19.0/pyrus-macos-arm64", using: :nounzip
+      sha256 "9cfa453f79e56e83aee8646e57959cab37362bf5bb36b3db44d984931ea21666"
     end
     on_intel do
-      url "https://pyrus.com/Binaries/pyrus-cli/0.17.0/pyrus-macos-x64", using: :nounzip
-      sha256 "0291345dd437d6b833840418c3303337044159a91a6a776e979aee6874bca195"
+      url "https://pyrus.com/Binaries/pyrus-cli/0.19.0/pyrus-macos-x64", using: :nounzip
+      sha256 "150d23fc980b282ef2c6c353e1c33377e872a83ab01b71f3874132b5a3129693"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://pyrus.com/Binaries/pyrus-cli/0.17.0/pyrus-linux-arm64", using: :nounzip
-      sha256 "8b94282c3e3c00fe59737d6d543e617df18e095c49eb348b8e5d0fba04c6063d"
+      url "https://pyrus.com/Binaries/pyrus-cli/0.19.0/pyrus-linux-arm64", using: :nounzip
+      sha256 "22946667379cfa7857eaa9d882d7f7a57cfb0e3943626b84e8cab2474198ddd8"
     end
     on_intel do
-      url "https://pyrus.com/Binaries/pyrus-cli/0.17.0/pyrus-linux-x64", using: :nounzip
-      sha256 "f4931514e76ef4c153397ed7219bd93e2f0aa952c6dbfa1e7a87898fe0cfff29"
+      url "https://pyrus.com/Binaries/pyrus-cli/0.19.0/pyrus-linux-x64", using: :nounzip
+      sha256 "a782396a3f42ab939d496c15f0eb9cfb05940edc04452c06ae4226940bc658a1"
     end
   end
 
